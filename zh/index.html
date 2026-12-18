@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的世界 3D 下界传送门坐标计算器 — 防串链调试与青冰高速</title>
+  <meta name="description" content="免费我的世界 1.21+（Java版/基岩版）3D 下界传送门 8:1 坐标换算器、多传送门串链冲突检测器与青冰划船高速材料（组数/潜影盒）计算器。">
+  <meta name="keywords" content="我的世界 下界传送门坐标计算器, 地狱门 8比1 换算, 下界传送门 串链 怎么解决, 青冰高速 冰块数量计算, 基岩版 下界顶层 Y128">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/">
+  <link rel="alternate" hreflang="ja" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/ja/">
+  <link rel="alternate" hreflang="zh-CN" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/zh/">
+  <link rel="alternate" hreflang="es" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/es/">
+  <link rel="alternate" hreflang="pt" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="我的世界 3D 下界传送门坐标计算器 — 防串链调试与青冰高速">
+  <meta property="og:description" content="主世界↔下界 8:1 精确换算 + 基岩版 Y=128 警报 + 多传送门 3D 串链调试 + 青冰高速耗时与材料计算。">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/zh/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/assets/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"我的世界 3D 下界传送门坐标计算器","inLanguage":"zh-CN","url":"https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/zh/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"免费 Minecraft 1.21+ 下界传送门 8:1 坐标转换、多门 3D 串链排查与青冰高速材料计算器。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我的世界下界传送门坐标怎么换算？","acceptedAnswer":{"@type":"Answer","text":"水平坐标 X 和 Z 按 8:1 缩放：主世界 X、Z 除以 8（向下取整）即得对应下界坐标；Y 高度不除以 8，但临近基地请保持 Y 高度相近以防垂直串链。"}},{"@type":"Question","name":"为什么两个地狱门总是串到同一个传送门？","acceptedAnswer":{"@type":"Answer","text":"自动生成的下界门常为避开岩浆发生偏移，而游戏在 ±16 格（下界）/ ±128 格（主世界）内按 3D 欧氏距离选择最近传送门。拆掉歪门并按精确 (X÷8, Y, Z÷8) 手动重建即可彻底修复。"}},{"@type":"Question","name":"基岩版能在下界基岩顶层（Y=128）建传送门吗？","acceptedAnswer":{"@type":"Answer","text":"不能。基岩版下界建筑上限硬锁定在 Y=128，上去后无法放置黑曜石或方块；基岩版安全下界高速建议挖在 Y=115 至 Y=120。"}}]}]}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="../assets/favicon.svg" alt="下界传送门计算器" width="26" height="26"><span>3D 下界传送门</span><span class="brand-badge">中文 · 1.21+</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../index.html">EN</a><a href="../ja/index.html">日本語</a><a href="index.html" class="active">中文</a><a href="../es/index.html">ES</a><a href="../pt/index.html">PT</a>
+        <a href="../nether-portal-linking-fix.html">串链修复(EN)</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero-card">
+      <div class="hero-head">
+        <div>
+          <h1>我的世界 3D 下界传送门坐标、防串链与青冰高速计算器</h1>
+          <p class="bluf"><strong>支持 Java 版与基岩版 1.21+：一键换算主世界 ↔ 下界 8:1 精确坐标、模拟 ±16/±128 格 3D 欧氏距离排查多传送门串链劫持、并计算青冰/蓝冰划船高速耗时与所需组数/潜影盒数。</strong></p>
+        </div>
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="convert">🟣 8:1 坐标换算</button>
+          <button type="button" class="mode-tab" data-mode="debug">🔧 多门串链调试</button>
+          <button type="button" class="mode-tab" data-mode="highway">🧊 青冰高速规划</button>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <span class="preset-label">常用示例：</span>
+        <button type="button" class="preset-btn" data-ow="800,64,-1200">主基地 (800, 64, -1200)</button>
+        <button type="button" class="preset-btn" data-ow="1440,32,-960">末地要塞 (1440, 32, -960)</button>
+        <button type="button" class="preset-btn" data-ow="-4000,72,2400">林地府邸 (-4000, 2400)</button>
+        <button type="button" class="preset-btn" data-ow="240,128,480">下界顶层 (Y=128)</button>
+      </div>
+
+      <div id="panelConvert" class="calc-grid">
+        <div class="panel">
+          <h2>1. 输入传送门坐标</h2>
+          <div class="field">
+            <label>换算方向</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn active" data-dir="ow2n">主世界 → 下界 (÷8)</button>
+              <button type="button" class="toggle-btn" data-dir="n2ow">下界 → 主世界 (×8)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>游戏版本</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn active" data-ed="java">Java 版 1.21+</button>
+              <button type="button" class="toggle-btn" data-ed="bedrock">基岩版 1.21+</button>
+            </div>
+          </div>
+          <div class="coord-row">
+            <div class="field"><label for="inX">X 坐标</label><input id="inX" class="input" type="number" value="800"></div>
+            <div class="field"><label for="inY">Y 高度</label><input id="inY" class="input" type="number" value="64"></div>
+            <div class="field"><label for="inZ">Z 坐标</label><input id="inZ" class="input" type="number" value="-1200"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>2. 精确对应建门坐标</h2>
+          <div class="value-banner">
+            <div class="value-kicker" id="resKicker">对应下界传送门最佳坐标</div>
+            <div class="value-main" id="resMain">X: 100   Y: 64   Z: -150</div>
+            <div class="value-sub" id="resSub">Overworld (800, 64, -1200) → Nether (100, 64, -150)</div>
+          </div>
+          <div id="convAlert" class="alert-box alert-ok">✓ 安全 3D 链接窗口：下界 ±16 格（主世界 ±128 格）。</div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">搜索半径</div><div class="s-val ok" id="statWindow">±16 Nether blocks</div></div>
+            <div class="stat-box"><div class="s-lbl">未取整浮点值</div><div class="s-val" id="statExact">100.00, -150.00</div></div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">快捷传送指令</div><div class="s-val" id="statTp">/tp @s 100 64 -150</div></div>
+            <div class="stat-box"><div class="s-lbl">距原点 (0,0) 距离</div><div class="s-val" id="statDist">180 下界 (1442 主世界)</div></div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="copyBtn">📋 复制坐标</button>
+            <button type="button" class="btn-secondary" id="shareBtn">🔗 分享链接</button>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div id="panelDebug" class="panel hidden">
+        <h2>多传送门 3D 串链冲突调试器</h2>
+        <p style="color:var(--muted);margin-top:0;font-size:0.9rem">添加 2–8 个基地传送门，自动按 ±16 格搜索框与 3D 欧氏距离模拟哪些门会互相劫持，并支持一键修正坐标。</p>
+        <div class="portal-row portal-head">
+          <div>传送门名称</div><div>主X</div><div>主Y</div><div>主Z</div><div></div><div>下X</div><div>下Y</div><div>下Z</div><div></div>
+        </div>
+        <div id="portalList"></div>
+        <div class="action-row" style="margin-bottom:14px">
+          <button type="button" class="btn-secondary" id="addPortalBtn">+ 添加传送门</button>
+          <button type="button" class="btn-primary" id="autoFixBtn">✨ 一键修正全部下界坐标</button>
+        </div>
+        <div id="debugResults"></div>
+      </div>
+
+      <div id="panelHighway" class="calc-grid hidden">
+        <div class="panel">
+          <h2>下界青冰 / 浮冰划船高速规划</h2>
+          <div class="coord-row" style="grid-template-columns:repeat(2,1fr)">
+            <div class="field"><label for="hwX1">起点主世界 X</label><input id="hwX1" class="input" type="number" value="0"></div>
+            <div class="field"><label for="hwZ1">起点主世界 Z</label><input id="hwZ1" class="input" type="number" value="0"></div>
+          </div>
+          <div class="coord-row" style="grid-template-columns:repeat(2,1fr)">
+            <div class="field"><label for="hwX2">终点主世界 X</label><input id="hwX2" class="input" type="number" value="8000"></div>
+            <div class="field"><label for="hwZ2">终点主世界 Z</label><input id="hwZ2" class="input" type="number" value="0"></div>
+          </div>
+          <div class="field">
+            <label>冰道铺设方案</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn active" data-ice="alt">隔一格铺设（省 50% 冰）</button>
+              <button type="button" class="toggle-btn" data-ice="solid">实心单列铺满</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>通行时间与精确冰块材料</h2>
+          <div class="value-banner">
+            <div class="value-kicker">下界隧道长度（X+Z 直角路线）</div>
+            <div class="value-main" id="hwMain">1,000 blocks</div>
+            <div class="value-sub" id="hwSub">主世界 8,000 格 → 下界 1,000 格（8:1）</div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">蓝冰/青冰划船 (72.7 格/秒)</div><div class="s-val ok" id="hwBlueTime">13.8 秒</div></div>
+            <div class="stat-box"><div class="s-lbl">浮冰划船 (40 格/秒)</div><div class="s-val" id="hwPackedTime">25.0 秒</div></div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">所需冰块数</div><div class="s-val warn" id="hwIceCount">500 (8 组)</div></div>
+            <div class="stat-box"><div class="s-lbl">下界鞘翅飞行 (~33.5 格/秒)</div><div class="s-val" id="hwElytraTime">29.9 秒</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+
+    <section class="card">
+      <h2>下界 8:1 距离与青冰划船速查表</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>主世界距离</th><th>下界隧道 (÷8)</th><th>青冰划船 (等效581格/秒)</th><th>浮冰划船 (等效320格/秒)</th><th>隔一格省冰方案</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1,600 格</strong></td><td>200 格</td><td><strong>2.8 秒</strong></td><td>5.0 秒</td><td>100 块（2 组）</td></tr>
+          <tr><td><strong>8,000 格</strong></td><td>1,000 格</td><td><strong>13.8 秒</strong></td><td>25.0 秒</td><td>500 块（8 组）</td></tr>
+          <tr><td><strong>24,000 格</strong></td><td>3,000 格</td><td><strong>41.2 秒</strong></td><td>1 分 15 秒</td><td>1,500 块（24 组）</td></tr>
+          <tr><td><strong>100,000 格</strong></td><td>12,500 格</td><td><strong>2 分 52 秒</strong></td><td>5 分 13 秒</td><td>6,250 块（3.6 潜影盒）</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <h2>🎮 更多中文版我的世界与 Roblox 免费工具</h2>
+      <div class="guide-grid">
+        <a class="guide-link" href="https://acfun233333-boop.github.io/minecraft-anvil-order/zh/"><strong>⚒️ 我的世界 1.21+ 铁砧附魔计算器</strong><span>二叉树最优附魔顺序，彻底避开「过于昂贵！」。</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/minecraft-circle-generator/zh/"><strong>⭕ 我的世界像素圆与 3D 穹顶生成器</strong><span>3×3–151×151 交互蓝图、分层透视与 PNG/SVG 导出。</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/minecraft-xp-calculator/zh/"><strong>🟢 我的世界 1.21+ 经验与修补计算器</strong><span>0→30 经验值、刷怪塔击杀数与 Mending 修补计算。</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/robux-tax-calculator/zh/"><strong>💵 Robux 30% 税率与 2026 DevEx</strong><span>反推定价、PLS DONATE 40% 与 $0.0038 汇率换算。</span></a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>&copy; 2026 我的世界 3D 下界传送门坐标计算器。</div>
+        <div><a href="../index.html">EN</a> · <a href="../ja/index.html">日本語</a> · <a href="index.html">中文</a> · <a href="../es/index.html">ES</a> · <a href="../pt/index.html">PT</a> · <a href="../privacy.html">Privacy</a></div>
+      </div>
+    </footer>
+  </main>
+  <script src="../app.js"></script>
+</body>
+</html>

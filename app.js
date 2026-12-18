@@ -1,5 +1,6 @@
 (() => {
-  const LANG = document.documentElement.lang || 'en';
+  const RAW_LANG = (document.documentElement.lang || 'en').toLowerCase();
+  const LANG = RAW_LANG.startsWith('zh') ? 'zh' : RAW_LANG.slice(0, 2);
   const I18N = {
     en: {
       ow2n: 'Build Your Matching Nether Portal At',
@@ -16,6 +17,22 @@
       owDist: (n) => `${n.toLocaleString()} Overworld blocks`,
       nDist: (n) => `${n.toLocaleString()} Nether blocks (8:1)`,
       sec: 'sec', min: 'min', stacks: 'stacks', shulkers: 'Shulkers',
+    },
+    zh: {
+      ow2n: '对应下界传送门最佳坐标',
+      n2ow: '对应主世界传送门最佳坐标',
+      roofWarnBedrock: '基岩版（Bedrock）下界基岩顶层（Y=128 以上）无法放置方块！请建在安全的 Y=115–120（或主世界对应的 Y=1–120）。',
+      roofOkJava: 'Java 版支持在 Y=128+ 下界顶层修建高速枢纽；注意下方若已有较近的传送门，3D 欧氏距离可能导致串链。',
+      ySafe: '安全 3D 链接窗口：下界 ±16 格（主世界 ±128 格）。多层/地下基地请尽量保持 Y 高度一致。',
+      copied: '已复制精确传送门坐标！',
+      shared: '已复制可分享的坐标链接！',
+      noConflict: '所有传送门均正常独立链接，未检测到任何串链/劫持冲突！',
+      conflictPrefix: '检测到传送门串链（劫持）冲突：',
+      hijackMsg: (a, b, dActual, dIdeal, fix) => `从主世界「${a}」进入下界会搜索 (${fix.x}, ${fix.y}, ${fix.z})，但「${b}」更近（距离 ${dActual} vs ${dIdeal} 格）会劫持它！请将「${a}」下界门移至 (${fix.x}, ${fix.y}, ${fix.z})。`,
+      okRow: (name, d) => `✓ 「${name}」链接正常（3D 偏差：${d} 格）。`,
+      owDist: (n) => `主世界距离 ${n.toLocaleString()} 格`,
+      nDist: (n) => `下界隧道 ${n.toLocaleString()} 格（8:1 缩短）`,
+      sec: '秒', min: '分', stacks: '组', shulkers: '潜影盒',
     },
     ja: {
       ow2n: '対応するネザーゲートの最適座標',
