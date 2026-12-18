@@ -1,0 +1,23 @@
+# Minecraft 3D Nether Portal Coordinate & Linking Calculator
+> Free zero-backend Minecraft 1.21+ (Java & Bedrock) Nether Portal 8:1 coordinate converter, multi-portal 3D cross-link conflict debugger, and Blue Ice boat highway material calculator in English, Japanese, Spanish, and Portuguese.
+
+## Live URL
+- English (Main): https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/
+- Japanese (日本語): https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/ja/
+- Spanish (Español): https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/es/
+- Portuguese (Português): https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/pt/
+
+## Core Formulas & Verified Facts (Minecraft 1.21+)
+- Coordinate Ratio: Nether X = floor(Overworld X / 8), Nether Z = floor(Overworld Z / 8). Y height does not divide by 8.
+- Search Radius: Entering Overworld -> Nether searches ±16 horizontal blocks in Nether; returning Nether -> Overworld searches ±128 horizontal blocks in Overworld. Closest active portal by 3D Euclidean distance sqrt(dX^2 + dY^2 + dZ^2) wins.
+- Bedrock vs Java Roof: Bedrock Edition blocks building above Y=128 in the Nether (build safe hubs at Y=115-120); Java Edition supports Nether roof highways at Y=128+.
+- Ice Boat Speeds: Blue Ice = 72.73 m/s (581.8 Overworld m/s); Packed Ice = 40.0 m/s (320 Overworld m/s). Alternating every 2nd block maintains full speed while saving 50% ice.
+
+## Deep-Dive Pages
+- Linking Fix Guide: https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/nether-portal-linking-fix.html
+- Ice Highway Guide: https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/nether-ice-highway-calculator.html
+- Bedrock vs Java Roof: https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/bedrock-vs-java-nether-roof.html
+- Distance & Shulker Chart: https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/nether-hub-distance-chart.html
+
+## Companion Minecraft Tool
+- Minecraft 1.21+ Anvil & Mace Enchant Order Calculator: https://acfun233333-boop.github.io/minecraft-anvil-order/

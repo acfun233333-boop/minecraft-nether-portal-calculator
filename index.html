@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Nether Portal Calculator — 3D Link Fix & Ice Highway</title>
+  <meta name="description" content="Free Minecraft 1.21+ 3D Nether Portal Coordinate Calculator for Java & Bedrock. Convert 8:1 coords, debug multi-portal cross-linking hijacks & plan Blue Ice highways.">
+  <meta name="keywords" content="minecraft nether portal calculator, nether coordinates calculator, minecraft portal linking fix, nether ice highway calculator, bedrock nether roof y 128, minecraft 1.21 nether hub">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/">
+  <link rel="alternate" hreflang="ja" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/ja/">
+  <link rel="alternate" hreflang="es" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/es/">
+  <link rel="alternate" hreflang="pt" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Minecraft Nether Portal Calculator — 3D Link Fix & Ice Highway">
+  <meta property="og:description" content="Free Minecraft 1.21+ 3D Nether Portal Coordinate Calculator for Java & Bedrock. Convert 8:1 coords, debug multi-portal cross-linking hijacks & plan Blue Ice highways.">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Minecraft Nether Portal Calculator — 3D Link Fix & Ice Highway">
+  <meta name="twitter:description" content="Free Minecraft 1.21+ 3D Nether Portal Coordinate Calculator for Java & Bedrock. Convert 8:1 coords, debug multi-portal cross-linking hijacks & plan Blue Ice highways.">
+  <meta name="twitter:image" content="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/assets/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#0c0914">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Minecraft Nether Portal Calculator — 3D Link Fix & Ice Highway", "inLanguage": "en", "url": "https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://github.com/acfun233333-boop/minecraft-nether-portal-calculator", "https://acfun233333-boop.github.io/", "https://x.com/acfun233333", "https://www.youtube.com/channel/UCQsOxwZiutK7XZDZH1ahN2w"], "description": "Free Minecraft 1.21+ 3D Nether Portal Coordinate Calculator for Java & Bedrock. Convert 8:1 coords, debug multi-portal cross-linking hijacks & plan Blue Ice highways."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do Nether portal coordinates work in Minecraft 1.21?", "acceptedAnswer": {"@type": "Answer", "text": "Horizontal X and Z coordinates scale 8:1 between the Overworld and the Nether: divide Overworld X and Z by 8 (floor rounded) to find the matching Nether coordinate, and multiply Nether X and Z by 8 for Overworld. The Y height does not divide by 8, but keeping Y levels matched prevents vertical cross-linking."}}, {"@type": "Question", "name": "Why do two Nether portals keep linking to the same portal?", "acceptedAnswer": {"@type": "Answer", "text": "When you enter an Overworld portal, Minecraft searches within ±16 blocks horizontally in the Nether (or ±128 blocks in the Overworld when returning) and picks the closest active portal by 3D Euclidean distance. Building your Nether portal manually at exact floor(X/8, Y, Z/8) fixes cross-linking permanently."}}, {"@type": "Question", "name": "Can you build a Nether hub on the Nether roof in Bedrock Edition?", "acceptedAnswer": {"@type": "Answer", "text": "No. Minecraft Bedrock Edition enforces a hard build height limit of Y=128 in the Nether, so you cannot place blocks or portals on the bedrock roof. Build Bedrock Nether highways cleanly at Y=115 to Y=120 instead; Java Edition allows roof hubs at Y=128+."}}]}]}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="Minecraft Nether Portal Calculator icon" width="26" height="26">
+        <span>Nether Portal 3D</span>
+        <span class="brand-badge">Minecraft 1.21+</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+      <a href="index.html" class="active">Calculator</a>
+      <a href="nether-portal-linking-fix.html">Linking Fix</a>
+      <a href="nether-ice-highway-calculator.html">Ice Highway</a>
+      <a href="bedrock-vs-java-nether-roof.html">Bedrock vs Java</a>
+      <a href="ja/index.html">日本語</a>
+      <a href="es/index.html">ES</a>
+      <a href="pt/index.html">PT</a>
+    </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-card">
+      <div class="hero-head">
+        <div>
+          <h1>Minecraft 3D Nether Portal Coordinate &amp; Linking Calculator</h1>
+          <p class="bluf"><strong>Convert Overworld and Nether 8:1 coordinates for Java &amp; Bedrock 1.21+, detect multi-portal 3D cross-link hijacks within the 128-block / 16-block search window, and calculate exact Blue Ice boat highway travel times &amp; Shulker Boxes — 100% free in your browser.</strong></p>
+        </div>
+        <div class="mode-tabs" role="tablist" aria-label="Calculator mode">
+          <button type="button" class="mode-tab active" data-mode="convert">🟣 8:1 Converter</button>
+          <button type="button" class="mode-tab" data-mode="debug">🔧 Multi-Portal Debugger</button>
+          <button type="button" class="mode-tab" data-mode="highway">🧊 Ice Highway</button>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <span class="preset-label">Quick Presets:</span>
+        <button type="button" class="preset-btn" data-ow="800,64,-1200">Base (800, 64, -1200)</button>
+        <button type="button" class="preset-btn" data-ow="1440,32,-960">Stronghold (1440, 32, -960)</button>
+        <button type="button" class="preset-btn" data-ow="-4000,72,2400">Woodland Mansion (-4000, 2400)</button>
+        <button type="button" class="preset-btn" data-ow="240,128,480">Roof Hub (Y=128)</button>
+      </div>
+
+      <!-- MODE 1: 3D CONVERTER -->
+      <div id="panelConvert" class="calc-grid">
+        <div class="panel">
+          <h2>1. Enter Portal Coordinates</h2>
+          <div class="field">
+            <label>Conversion Direction</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn active" data-dir="ow2n">Overworld → Nether (÷8)</button>
+              <button type="button" class="toggle-btn" data-dir="n2ow">Nether → Overworld (×8)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Minecraft Edition</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn active" data-ed="java">Java 1.21+</button>
+              <button type="button" class="toggle-btn" data-ed="bedrock">Bedrock 1.21+</button>
+            </div>
+          </div>
+          <div class="coord-row">
+            <div class="field"><label for="inX">X</label><input id="inX" class="input" type="number" value="800"></div>
+            <div class="field"><label for="inY">Y (Height)</label><input id="inY" class="input" type="number" value="64"></div>
+            <div class="field"><label for="inZ">Z</label><input id="inZ" class="input" type="number" value="-1200"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Exact Linked Coordinates</h2>
+          <div class="value-banner">
+            <div class="value-kicker" id="resKicker">Build Your Matching Nether Portal At</div>
+            <div class="value-main" id="resMain">X: 100   Y: 64   Z: -150</div>
+            <div class="value-sub" id="resSub">Overworld (800, 64, -1200) → Nether (100, 64, -150)</div>
+          </div>
+          <div id="convAlert" class="alert-box alert-ok">✓ Safe 3D linking window: ±16 Nether blocks (±128 Overworld blocks).</div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">Search Radius</div><div class="s-val ok" id="statWindow">±16 Nether blocks</div></div>
+            <div class="stat-box"><div class="s-lbl">Unrounded Math</div><div class="s-val" id="statExact">100.00, -150.00</div></div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">Teleport Command</div><div class="s-val" id="statTp">/tp @s 100 64 -150</div></div>
+            <div class="stat-box"><div class="s-lbl">Distance from 0,0</div><div class="s-val" id="statDist">180 Nether (1442 OW)</div></div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="copyBtn">📋 Copy Coords</button>
+            <button type="button" class="btn-secondary" id="shareBtn">🔗 Share Link</button>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- MODE 2: MULTI-PORTAL CROSS-LINK DEBUGGER -->
+      <div id="panelDebug" class="panel hidden">
+        <h2>Multi-Portal 3D Cross-Link Conflict Debugger</h2>
+        <p style="color:var(--muted);margin-top:0;font-size:0.9rem">Add 2 to 8 base portals below. We simulate Minecraft's exact ±16 Nether search window and 3D Euclidean distance to catch portals hijacking each other.</p>
+        <div class="portal-row portal-head">
+          <div>Portal Name</div><div>OW X</div><div>OW Y</div><div>OW Z</div><div></div><div>Nether X</div><div>Nether Y</div><div>Nether Z</div><div></div>
+        </div>
+        <div id="portalList"></div>
+        <div class="action-row" style="margin-bottom:14px">
+          <button type="button" class="btn-secondary" id="addPortalBtn">+ Add Portal</button>
+          <button type="button" class="btn-primary" id="autoFixBtn">✨ Auto-Fix All Nether Coords</button>
+        </div>
+        <div id="debugResults"></div>
+      </div>
+
+      <!-- MODE 3: NETHER ICE BOAT HIGHWAY CALCULATOR -->
+      <div id="panelHighway" class="calc-grid hidden">
+        <div class="panel">
+          <h2>Nether Ice Boat Highway Planner</h2>
+          <div class="coord-row" style="grid-template-columns:repeat(2,1fr)">
+            <div class="field"><label for="hwX1">Start Overworld X</label><input id="hwX1" class="input" type="number" value="0"></div>
+            <div class="field"><label for="hwZ1">Start Overworld Z</label><input id="hwZ1" class="input" type="number" value="0"></div>
+          </div>
+          <div class="coord-row" style="grid-template-columns:repeat(2,1fr)">
+            <div class="field"><label for="hwX2">Target Overworld X</label><input id="hwX2" class="input" type="number" value="8000"></div>
+            <div class="field"><label for="hwZ2">Target Overworld Z</label><input id="hwZ2" class="input" type="number" value="0"></div>
+          </div>
+          <div class="field">
+            <label>Ice Tunnel Block Layout</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn active" data-ice="alt">Every 2nd Block (50% Ice Saver)</button>
+              <button type="button" class="toggle-btn" data-ice="solid">Solid 1-Wide Ice Strip</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Travel Time &amp; Exact Ice Materials</h2>
+          <div class="value-banner">
+            <div class="value-kicker">Nether Highway Length (Manhattan X + Z)</div>
+            <div class="value-main" id="hwMain">1,000 blocks (0,0 → 1000,0)</div>
+            <div class="value-sub" id="hwSub">8,000 Overworld blocks → 1,000 Nether blocks (8:1)</div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">Blue Ice Boat (72.7 m/s)</div><div class="s-val ok" id="hwBlueTime">13.8 sec</div></div>
+            <div class="stat-box"><div class="s-lbl">Packed Ice Boat (40 m/s)</div><div class="s-val" id="hwPackedTime">25.0 sec</div></div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">Ice Blocks Needed</div><div class="s-val warn" id="hwIceCount">500 (8 stacks / 0.30 Shulkers)</div></div>
+            <div class="stat-box"><div class="s-lbl">Nether Elytra (~33.5 m/s)</div><div class="s-val" id="hwElytraTime">29.9 sec</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+
+    <section class="card">
+      <h2>Minecraft Nether 8:1 Fast-Travel &amp; Blue Ice Quick Chart</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Overworld Distance</th><th>Nether Tunnel (÷8)</th><th>Blue Ice Boat (581 OW m/s)</th><th>Packed Ice Boat (320 OW m/s)</th><th>Alternating Ice Blocks</th></tr></thead>
+        <tbody>
+          <tr><td><strong>800 blocks</strong></td><td>100 blocks</td><td><strong>1.4 sec</strong></td><td>2.5 sec</td><td>50 blocks (1 stack)</td></tr>
+          <tr><td><strong>1,600 blocks</strong></td><td>200 blocks</td><td><strong>2.8 sec</strong></td><td>5.0 sec</td><td>100 blocks (2 stacks)</td></tr>
+          <tr><td><strong>4,000 blocks</strong></td><td>500 blocks</td><td><strong>6.9 sec</strong></td><td>12.5 sec</td><td>250 blocks (4 stacks)</td></tr>
+          <tr><td><strong>8,000 blocks</strong></td><td>1,000 blocks</td><td><strong>13.8 sec</strong></td><td>25.0 sec</td><td>500 blocks (8 stacks)</td></tr>
+          <tr><td><strong>24,000 blocks</strong></td><td>3,000 blocks</td><td><strong>41.2 sec</strong></td><td>1 min 15 sec</td><td>1,500 blocks (24 stacks)</td></tr>
+          <tr><td><strong>100,000 blocks</strong></td><td>12,500 blocks</td><td><strong>2 min 52 sec</strong></td><td>5 min 13 sec</td><td>6,250 blocks (3.6 Shulkers)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <h2>Deep-Dive Minecraft 1.21 Nether Portal Guides</h2>
+      <div class="guide-grid">
+        <a class="guide-link" href="nether-portal-linking-fix.html"><strong>🔗 Fix Nether Portals Linking Wrong</strong><span>Why portals hijack each other within ±16 Nether / ±128 Overworld blocks &amp; exact 3D Euclidean fix.</span></a>
+        <a class="guide-link" href="nether-ice-highway-calculator.html"><strong>🧊 Blue Ice vs Packed Ice Highway Guide</strong><span>72.7 m/s Blue Ice boat math, alternating-block 50% ice saver &amp; button-spawnproofing tips.</span></a>
+        <a class="guide-link" href="bedrock-vs-java-nether-roof.html"><strong>🧱 Bedrock vs Java 1.21 Nether Roof</strong><span>Why Bedrock locks building above Y=128 and how to build a safe Y=115–120 Nether hub.</span></a>
+        <a class="guide-link" href="nether-hub-distance-chart.html"><strong>🗺️ Nether Hub Distance &amp; Shulker Chart</strong><span>Fast lookup from 500 to 100,000 Overworld blocks for multiplayer SMP highway planning.</span></a>
+      </div>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>FAQ</h2>
+      <details open><summary>How do Nether portal coordinates work in Minecraft 1.21?</summary><p>Horizontal X and Z coordinates scale 8:1 between the Overworld and the Nether: divide Overworld X and Z by 8 (floor rounded) to find the matching Nether coordinate, and multiply Nether X and Z by 8 for Overworld. The Y height does not divide by 8, but keeping Y levels matched prevents vertical cross-linking.</p></details>
+      <details><summary>Why do two Nether portals keep linking to the same portal?</summary><p>When you enter an Overworld portal, Minecraft searches within ±16 blocks horizontally in the Nether (or ±128 blocks in the Overworld when returning) and picks the closest active portal by 3D Euclidean distance. Building your Nether portal manually at exact floor(X/8, Y, Z/8) fixes cross-linking permanently.</p></details>
+      <details><summary>Can you build a Nether hub on the Nether roof in Bedrock Edition?</summary><p>No. Minecraft Bedrock Edition enforces a hard build height limit of Y=128 in the Nether, so you cannot place blocks or portals on the bedrock roof. Build Bedrock Nether highways cleanly at Y=115 to Y=120 instead; Java Edition allows roof hubs at Y=128+.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>🎮 More Free Minecraft &amp; Roblox Calculators</h2>
+      <div class="guide-grid">
+        <a class="guide-link" href="https://acfun233333-boop.github.io/minecraft-anvil-order/"><strong>⚒️ Minecraft 1.21+ Anvil &amp; Mace Order</strong><span>Cheapest binary merge tree for 12 gear types — never hit Too Expensive!</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/robux-tax-calculator/"><strong>💵 Roblox 30% Tax &amp; 2026 DevEx Calculator</strong><span>30% Marketplace fee, PLS DONATE 40% &amp; $0.0038 / $0.0054 DevEx rates.</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/grow-a-garden-calculator/"><strong>🌱 Roblox Grow a Garden Calculator</strong><span>38+ crops, 31 mutation multipliers &amp; WFL trade checker.</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/the-forge-calculator/"><strong>🔥 Roblox The Forge Ore Calculator</strong><span>40+ ores, 10%–30% passive trait caps &amp; endgame armor/weapon builds.</span></a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>&copy; 2026 Minecraft 3D Nether Portal Calculator. Independent fan utility; not an official Minecraft / Mojang product.</div>
+        <div><a href="index.html">EN</a> · <a href="ja/index.html">日本語</a> · <a href="es/index.html">ES</a> · <a href="pt/index.html">PT</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
+      </div>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

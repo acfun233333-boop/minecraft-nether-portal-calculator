@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マイクラ ネザーゲート 座標 計算機 — 3Dリンク修正・青氷ハイウェイ対応</title>
+  <meta name="description" content="マインクラフト1.21+（Java版・統合版）対応の無料ネザーゲート座標計算機。8:1変換・複数ゲートの混線（串リンク）3D診断・青氷ボート高速道路の氷ブロック数を瞬時に計算。">
+  <meta name="keywords" content="マイクラ ネザーゲート 座標 計算, ネザーポータル 計算機, マイクラ ネザー 混線 修正, 青氷 ボート 高速道路, 統合版 ネザー岩盤上">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/ja/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/">
+  <link rel="alternate" hreflang="ja" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/ja/">
+  <link rel="alternate" hreflang="es" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/es/">
+  <link rel="alternate" hreflang="pt" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="マイクラ ネザーゲート 座標 計算機 — 3Dリンク修正・青氷ハイウェイ対応">
+  <meta property="og:description" content="マインクラフト1.21+（Java版・統合版）対応の無料ネザーゲート座標計算機。8:1変換・複数ゲートの混線（串リンク）3D診断・青氷ボート高速道路の氷ブロック数を瞬時に計算。">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/ja/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="マイクラ ネザーゲート 座標 計算機 — 3Dリンク修正・青氷ハイウェイ対応">
+  <meta name="twitter:description" content="マインクラフト1.21+（Java版・統合版）対応の無料ネザーゲート座標計算機。8:1変換・複数ゲートの混線（串リンク）3D診断・青氷ボート高速道路の氷ブロック数を瞬時に計算。">
+  <meta name="twitter:image" content="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/assets/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="theme-color" content="#0c0914">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "マイクラ ネザーゲート 座標 計算機 — 3Dリンク修正・青氷ハイウェイ対応", "inLanguage": "ja", "url": "https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/ja/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://github.com/acfun233333-boop/minecraft-nether-portal-calculator", "https://acfun233333-boop.github.io/", "https://x.com/acfun233333", "https://www.youtube.com/channel/UCQsOxwZiutK7XZDZH1ahN2w"], "description": "マインクラフト1.21+（Java版・統合版）対応の無料ネザーゲート座標計算機。8:1変換・複数ゲートの混線（串リンク）3D診断・青氷ボート高速道路の氷ブロック数を瞬時に計算。"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "マイクラのネザーゲート座標はどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "水平座標 X と Z はオーバーワールドの座標を 8 で割る（切り捨て）とネザー側の最適座標になります。高さ Y は 8 で割りませんが、地上拠点と地下拠点など近い座標に複数ゲートを置く場合は Y 座標も揃えると混線を防げます。"}}, {"@type": "Question", "name": "ネザーから戻ると別のゲートに出てしまう（混線する）原因は？", "acceptedAnswer": {"@type": "Answer", "text": "自動生成されたネザー側ゲートは溶岩などを避けてズレることが多く、帰還時に最も近い3D距離の通常世界ゲート（±128ブロック以内）に吸い寄せられます。ネザー側を正確な (X÷8, Y, Z÷8) に手動で作り直せば解消します。"}}, {"@type": "Question", "name": "統合版（Bedrock）でもネザーの岩盤上（Y=128）にゲートを作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。統合版はネザーの建築上限が Y=128 のため岩盤上にブロックやゲートを設置できません。統合版で安全なネザー高速道路を作る場合は Y=115〜120 の天井直下を掘るのが定番です。"}}]}]}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="Minecraft Nether Portal Calculator icon" width="26" height="26">
+        <span>Nether Portal 3D</span>
+        <span class="brand-badge">Minecraft 1.21+</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html">Calculator</a>
+      <a href="../nether-portal-linking-fix.html">Linking Fix</a>
+      <a href="../nether-ice-highway-calculator.html">Ice Highway</a>
+      <a href="../bedrock-vs-java-nether-roof.html">Bedrock vs Java</a>
+      <a href="../ja/index.html" class="active">日本語</a>
+      <a href="../es/index.html">ES</a>
+      <a href="../pt/index.html">PT</a>
+    </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-card">
+      <div class="hero-head">
+        <div>
+          <h1>マイクラ 3D ネザーゲート座標・混線修正＆青氷ハイウェイ計算機</h1>
+          <p class="bluf"><strong>オーバーワールドとネザーの 8:1 座標変換（Java版・統合版1.21+対応）、半径16/128ブロックの3Dユークリッド距離による複数ゲート混線（別ゲートへの誤リンク）診断、さらに青氷ボート高速道路の所要時間とシュルカーボックス数を無料で瞬時に計算します。</strong></p>
+        </div>
+        <div class="mode-tabs" role="tablist" aria-label="Calculator mode">
+          <button type="button" class="mode-tab active" data-mode="convert">🟣 8:1 座標変換</button>
+          <button type="button" class="mode-tab" data-mode="debug">🔧 混線3Dチェッカー</button>
+          <button type="button" class="mode-tab" data-mode="highway">🧊 青氷ハイウェイ</button>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <span class="preset-label">よく使う例：</span>
+        <button type="button" class="preset-btn" data-ow="800,64,-1200">Base (800, 64, -1200)</button>
+        <button type="button" class="preset-btn" data-ow="1440,32,-960">Stronghold (1440, 32, -960)</button>
+        <button type="button" class="preset-btn" data-ow="-4000,72,2400">Woodland Mansion (-4000, 2400)</button>
+        <button type="button" class="preset-btn" data-ow="240,128,480">Roof Hub (Y=128)</button>
+      </div>
+
+      <!-- MODE 1: 3D CONVERTER -->
+      <div id="panelConvert" class="calc-grid">
+        <div class="panel">
+          <h2>1. ゲート座標を入力</h2>
+          <div class="field">
+            <label>変換方向</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn active" data-dir="ow2n">通常世界 → ネザー (÷8)</button>
+              <button type="button" class="toggle-btn" data-dir="n2ow">ネザー → 通常世界 (×8)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>エディション</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn active" data-ed="java">Java 1.21+</button>
+              <button type="button" class="toggle-btn" data-ed="bedrock">Bedrock 1.21+</button>
+            </div>
+          </div>
+          <div class="coord-row">
+            <div class="field"><label for="inX">X</label><input id="inX" class="input" type="number" value="800"></div>
+            <div class="field"><label for="inY">Y (Height)</label><input id="inY" class="input" type="number" value="64"></div>
+            <div class="field"><label for="inZ">Z</label><input id="inZ" class="input" type="number" value="-1200"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. 対応する正確なリンク座標</h2>
+          <div class="value-banner">
+            <div class="value-kicker" id="resKicker">Build Your Matching Nether Portal At</div>
+            <div class="value-main" id="resMain">X: 100   Y: 64   Z: -150</div>
+            <div class="value-sub" id="resSub">Overworld (800, 64, -1200) → Nether (100, 64, -150)</div>
+          </div>
+          <div id="convAlert" class="alert-box alert-ok">✓ Safe 3D linking window: ±16 Nether blocks (±128 Overworld blocks).</div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">Search Radius</div><div class="s-val ok" id="statWindow">±16 Nether blocks</div></div>
+            <div class="stat-box"><div class="s-lbl">Unrounded Math</div><div class="s-val" id="statExact">100.00, -150.00</div></div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">Teleport Command</div><div class="s-val" id="statTp">/tp @s 100 64 -150</div></div>
+            <div class="stat-box"><div class="s-lbl">Distance from 0,0</div><div class="s-val" id="statDist">180 Nether (1442 OW)</div></div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="copyBtn">📋 座標をコピー</button>
+            <button type="button" class="btn-secondary" id="shareBtn">🔗 URLを共有</button>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- MODE 2: MULTI-PORTAL CROSS-LINK DEBUGGER -->
+      <div id="panelDebug" class="panel hidden">
+        <h2>複数ネザーゲート 3D混線（横取り）診断ツール</h2>
+        <p style="color:var(--muted);margin-top:0;font-size:0.9rem">拠点のゲート座標を2〜8個入力すると、ネザー側±16ブロック探索範囲と3D直線距離から別ゲートに吸われる混線を自動検出し修正座標を提示します。</p>
+        <div class="portal-row portal-head">
+          <div>Portal Name</div><div>OW X</div><div>OW Y</div><div>OW Z</div><div></div><div>Nether X</div><div>Nether Y</div><div>Nether Z</div><div></div>
+        </div>
+        <div id="portalList"></div>
+        <div class="action-row" style="margin-bottom:14px">
+          <button type="button" class="btn-secondary" id="addPortalBtn">+ Add Portal</button>
+          <button type="button" class="btn-primary" id="autoFixBtn">✨ Auto-Fix All Nether Coords</button>
+        </div>
+        <div id="debugResults"></div>
+      </div>
+
+      <!-- MODE 3: NETHER ICE BOAT HIGHWAY CALCULATOR -->
+      <div id="panelHighway" class="calc-grid hidden">
+        <div class="panel">
+          <h2>ネザー青氷・氷塊ボート高速道路プランナー</h2>
+          <div class="coord-row" style="grid-template-columns:repeat(2,1fr)">
+            <div class="field"><label for="hwX1">Start Overworld X</label><input id="hwX1" class="input" type="number" value="0"></div>
+            <div class="field"><label for="hwZ1">Start Overworld Z</label><input id="hwZ1" class="input" type="number" value="0"></div>
+          </div>
+          <div class="coord-row" style="grid-template-columns:repeat(2,1fr)">
+            <div class="field"><label for="hwX2">Target Overworld X</label><input id="hwX2" class="input" type="number" value="8000"></div>
+            <div class="field"><label for="hwZ2">Target Overworld Z</label><input id="hwZ2" class="input" type="number" value="0"></div>
+          </div>
+          <div class="field">
+            <label>Ice Tunnel Block Layout</label>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn active" data-ice="alt">Every 2nd Block (50% Ice Saver)</button>
+              <button type="button" class="toggle-btn" data-ice="solid">Solid 1-Wide Ice Strip</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Travel Time &amp; Exact Ice Materials</h2>
+          <div class="value-banner">
+            <div class="value-kicker">Nether Highway Length (Manhattan X + Z)</div>
+            <div class="value-main" id="hwMain">1,000 blocks (0,0 → 1000,0)</div>
+            <div class="value-sub" id="hwSub">8,000 Overworld blocks → 1,000 Nether blocks (8:1)</div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">Blue Ice Boat (72.7 m/s)</div><div class="s-val ok" id="hwBlueTime">13.8 sec</div></div>
+            <div class="stat-box"><div class="s-lbl">Packed Ice Boat (40 m/s)</div><div class="s-val" id="hwPackedTime">25.0 sec</div></div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">Ice Blocks Needed</div><div class="s-val warn" id="hwIceCount">500 (8 stacks / 0.30 Shulkers)</div></div>
+            <div class="stat-box"><div class="s-lbl">Nether Elytra (~33.5 m/s)</div><div class="s-val" id="hwElytraTime">29.9 sec</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+
+    <section class="card">
+      <h2>マイクラ ネザー 8:1 距離＆青氷ボート早見表</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Overworld Distance</th><th>Nether Tunnel (÷8)</th><th>Blue Ice Boat (581 OW m/s)</th><th>Packed Ice Boat (320 OW m/s)</th><th>Alternating Ice Blocks</th></tr></thead>
+        <tbody>
+          <tr><td><strong>800 blocks</strong></td><td>100 blocks</td><td><strong>1.4 sec</strong></td><td>2.5 sec</td><td>50 blocks (1 stack)</td></tr>
+          <tr><td><strong>1,600 blocks</strong></td><td>200 blocks</td><td><strong>2.8 sec</strong></td><td>5.0 sec</td><td>100 blocks (2 stacks)</td></tr>
+          <tr><td><strong>4,000 blocks</strong></td><td>500 blocks</td><td><strong>6.9 sec</strong></td><td>12.5 sec</td><td>250 blocks (4 stacks)</td></tr>
+          <tr><td><strong>8,000 blocks</strong></td><td>1,000 blocks</td><td><strong>13.8 sec</strong></td><td>25.0 sec</td><td>500 blocks (8 stacks)</td></tr>
+          <tr><td><strong>24,000 blocks</strong></td><td>3,000 blocks</td><td><strong>41.2 sec</strong></td><td>1 min 15 sec</td><td>1,500 blocks (24 stacks)</td></tr>
+          <tr><td><strong>100,000 blocks</strong></td><td>12,500 blocks</td><td><strong>2 min 52 sec</strong></td><td>5 min 13 sec</td><td>6,250 blocks (3.6 Shulkers)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <h2>ネザーゲート徹底ガイド（英語詳細版）</h2>
+      <div class="guide-grid">
+        <a class="guide-link" href="../nether-portal-linking-fix.html"><strong>🔗 Fix Nether Portals Linking Wrong</strong><span>Why portals hijack each other within ±16 Nether / ±128 Overworld blocks &amp; exact 3D Euclidean fix.</span></a>
+        <a class="guide-link" href="../nether-ice-highway-calculator.html"><strong>🧊 Blue Ice vs Packed Ice Highway Guide</strong><span>72.7 m/s Blue Ice boat math, alternating-block 50% ice saver &amp; button-spawnproofing tips.</span></a>
+        <a class="guide-link" href="../bedrock-vs-java-nether-roof.html"><strong>🧱 Bedrock vs Java 1.21 Nether Roof</strong><span>Why Bedrock locks building above Y=128 and how to build a safe Y=115–120 Nether hub.</span></a>
+        <a class="guide-link" href="../nether-hub-distance-chart.html"><strong>🗺️ Nether Hub Distance &amp; Shulker Chart</strong><span>Fast lookup from 500 to 100,000 Overworld blocks for multiplayer SMP highway planning.</span></a>
+      </div>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>FAQ</h2>
+      <details open><summary>マイクラのネザーゲート座標はどう計算しますか？</summary><p>水平座標 X と Z はオーバーワールドの座標を 8 で割る（切り捨て）とネザー側の最適座標になります。高さ Y は 8 で割りませんが、地上拠点と地下拠点など近い座標に複数ゲートを置く場合は Y 座標も揃えると混線を防げます。</p></details>
+      <details><summary>ネザーから戻ると別のゲートに出てしまう（混線する）原因は？</summary><p>自動生成されたネザー側ゲートは溶岩などを避けてズレることが多く、帰還時に最も近い3D距離の通常世界ゲート（±128ブロック以内）に吸い寄せられます。ネザー側を正確な (X÷8, Y, Z÷8) に手動で作り直せば解消します。</p></details>
+      <details><summary>統合版（Bedrock）でもネザーの岩盤上（Y=128）にゲートを作れますか？</summary><p>いいえ。統合版はネザーの建築上限が Y=128 のため岩盤上にブロックやゲートを設置できません。統合版で安全なネザー高速道路を作る場合は Y=115〜120 の天井直下を掘るのが定番です。</p></details>
+    </section>
+
+    <section class="card">
+      <h2>🎮 More Free Minecraft &amp; Roblox Calculators</h2>
+      <div class="guide-grid">
+        <a class="guide-link" href="https://acfun233333-boop.github.io/minecraft-anvil-order/"><strong>⚒️ Minecraft 1.21+ Anvil &amp; Mace Order</strong><span>Cheapest binary merge tree for 12 gear types — never hit Too Expensive!</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/robux-tax-calculator/"><strong>💵 Roblox 30% Tax &amp; 2026 DevEx Calculator</strong><span>30% Marketplace fee, PLS DONATE 40% &amp; $0.0038 / $0.0054 DevEx rates.</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/grow-a-garden-calculator/"><strong>🌱 Roblox Grow a Garden Calculator</strong><span>38+ crops, 31 mutation multipliers &amp; WFL trade checker.</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/the-forge-calculator/"><strong>🔥 Roblox The Forge Ore Calculator</strong><span>40+ ores, 10%–30% passive trait caps &amp; endgame armor/weapon builds.</span></a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>&copy; 2026 Minecraft 3D Nether Portal Calculator. Independent fan utility; not an official Minecraft / Mojang product.</div>
+        <div><a href="../index.html">EN</a> · <a href="../ja/index.html">日本語</a> · <a href="../es/index.html">ES</a> · <a href="../pt/index.html">PT</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></div>
+      </div>
+    </footer>
+  </main>
+  <script src="../app.js"></script>
+</body>
+</html>
