@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Negative Nether Portal Coordinates — Why Floor Division Matters</title>
+  <meta name="description" content="Fix off-by-1 negative Nether portal coordinates in Minecraft Java & Bedrock 1.21. Always floor toward negative infinity (e.g., -12 ÷ 8 = -2, not -1).">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/nether-portal-negative-coordinates-fix.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did my negative coordinate Nether portal link to the wrong spot?", "acceptedAnswer": {"@type": "Answer", "text": "Truncating toward zero instead of flooring shifts your Nether portal by 1 block (8 Overworld blocks). With nearby portals, even a 1-block error can tip 3D Euclidean distance to the wrong portal."}}]}</script>
+</head>
+<body>
+  <header class="header"><div class="header-inner">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="Nether Portal Calculator" width="26" height="26"><span>Nether Portal 3D</span><span class="brand-badge">Minecraft 1.21+</span></a>
+    <nav class="nav"><a href="index.html">Calculator</a><a href="nether-portal-linking-fix.html">Linking Fix</a><a href="nether-ice-highway-calculator.html">Ice Highway</a><a href="bedrock-vs-java-nether-roof.html">Bedrock vs Java</a><a href="ja/index.html">日本語</a><a href="zh/index.html">中文</a></nav>
+  </div></header>
+  <main class="wrap">
+    <article class="card">
+      <h1>Negative Nether Portal Coordinates Explained (Exact Floor Math)</h1>
+      <p class="bluf"><strong>Minecraft always uses floor division toward negative infinity for X and Z coordinates.</strong> For example, Overworld <code>X = -12</code> converts to <strong><code>-2</code> in the Nether</strong> (NOT <code>-1</code>), because <code>floor(-12 / 8) = floor(-1.5) = -2</code>.</p>
+      <div class="action-row" style="margin:16px 0"><a class="btn-primary" href="index.html">🟣 Open Live 3D Nether Portal Calculator →</a><a class="btn-secondary" href="nether-portal-linking-fix.html">🔧 Fix Cross-Linking</a></div>
+      <div class="table-wrap"><table><thead><tr><th>Overworld X or Z</th><th>Exact ÷ 8</th><th>Wrong Truncated</th><th>Correct Minecraft Floor</th></tr></thead><tbody><tr><td>-1</td><td>-0.125</td><td>0</td><td><strong>-1</strong></td></tr>
+<tr><td>-7</td><td>-0.875</td><td>0</td><td><strong>-1</strong></td></tr>
+<tr><td>-8</td><td>-1.000</td><td>-1</td><td><strong>-1</strong></td></tr>
+<tr><td>-9</td><td>-1.125</td><td>-1</td><td><strong>-2</strong></td></tr>
+<tr><td>-12</td><td>-1.500</td><td>-1</td><td><strong>-2</strong></td></tr>
+<tr><td>-50</td><td>-6.250</td><td>-6</td><td><strong>-7</strong></td></tr>
+<tr><td>-125</td><td>-15.625</td><td>-15</td><td><strong>-16</strong></td></tr>
+<tr><td>-804</td><td>-100.500</td><td>-100</td><td><strong>-101</strong></td></tr>
+<tr><td>-1201</td><td>-150.125</td><td>-150</td><td><strong>-151</strong></td></tr></tbody></table></div>
+    </article>
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+    <section class="card"><h2>FAQ</h2><details open><summary>Why did my negative coordinate Nether portal link to the wrong spot?</summary><p>Truncating toward zero instead of flooring shifts your Nether portal by 1 block (8 Overworld blocks). With nearby portals, even a 1-block error can tip 3D Euclidean distance to the wrong portal.</p></details></section>
+    <section class="card"><h2>More Nether Portal &amp; Minecraft Tools</h2><div class="guide-grid">
+      <a class="guide-link" href="overworld-1000-blocks-in-nether.html"><strong>1,000 Blocks in Nether Chart</strong><span>8:1 distance &amp; Blue Ice travel time table.</span></a>
+      <a class="guide-link" href="nether-portal-negative-coordinates-fix.html"><strong>Negative Coords Floor Fix</strong><span>Why -12 ÷ 8 = -2 prevents portal drift.</span></a>
+      <a class="guide-link" href="nether-blue-ice-highway-blocks-calculator.html"><strong>Blue Ice Highway Block Count</strong><span>Skip-1 spacing cuts Blue Ice cost by 50%.</span></a>
+      <a class="guide-link" href="nether-portal-search-radius-128-vs-16.html"><strong>±16 vs ±128 Search Radius</strong><span>Exact minimum spacing rules explained.</span></a>
+      <a class="guide-link" href="https://acfun233333-boop.github.io/fps-sensitivity-converter/"><strong>🎯 FPS &amp; Minecraft Sensitivity Converter</strong><span>Exact cm/360° across Minecraft, Valorant, CS2 &amp; Roblox.</span></a>
+    </div></section>
+    <footer class="footer"><div class="footer-inner"><div>&copy; 2026 Minecraft 3D Nether Portal Calculator.</div><div><a href="index.html">Calculator</a> · <a href="zh/index.html">中文</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></div></div></footer>
+  </main>
+</body>
+</html>

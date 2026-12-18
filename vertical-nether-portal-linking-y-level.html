@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Does Y-Level Matter for Nether Portals? 3D Vertical Linking Guide</title>
+  <meta name="description" content="How Y-coordinates work in Minecraft 1.21 Nether portal linking: Y does not divide by 8, but 3D Euclidean distance uses ΔY to separate stacked portals.">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/vertical-nether-portal-linking-y-level.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I link a Nether Roof portal at Y=128 back to an Overworld base at Y=64?", "acceptedAnswer": {"@type": "Answer", "text": "Yes in Java Edition! Just make sure there is no lower active Nether portal inside the ±16 XZ search box that is closer in 3D distance to Y=64."}}]}</script>
+</head>
+<body>
+  <header class="header"><div class="header-inner">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="Nether Portal Calculator" width="26" height="26"><span>Nether Portal 3D</span><span class="brand-badge">Minecraft 1.21+</span></a>
+    <nav class="nav"><a href="index.html">Calculator</a><a href="nether-portal-linking-fix.html">Linking Fix</a><a href="nether-ice-highway-calculator.html">Ice Highway</a><a href="bedrock-vs-java-nether-roof.html">Bedrock vs Java</a><a href="ja/index.html">日本語</a><a href="zh/index.html">中文</a></nav>
+  </div></header>
+  <main class="wrap">
+    <article class="card">
+      <h1>Does Y-Coordinate Matter for Nether Portals? (3D Distance Guide)</h1>
+      <p class="bluf"><strong>Y-height does NOT divide by 8</strong> between dimensions, but Minecraft checks <strong>full 3D Euclidean distance</strong> <code>√(ΔX² + ΔY² + ΔZ²)</code>. Matching your Nether portal's Y-level prevents surface bases (Y=70) from hijacking deepslate farms (Y=-40).</p>
+      <div class="action-row" style="margin:16px 0"><a class="btn-primary" href="index.html">🟣 Open Live 3D Nether Portal Calculator →</a><a class="btn-secondary" href="nether-portal-linking-fix.html">🔧 Fix Cross-Linking</a></div>
+      <div class="table-wrap"><table><thead><tr><th>Base Setup</th><th>Overworld Portal Y</th><th>Recommended Nether Y</th><th>Why It Works</th></tr></thead><tbody><tr><td>Surface Base + Deep Slime Farm</td><td>Y=72 & Y=-45</td><td>Y=72 & Y=10</td><td>ΔY separates 3D Euclidean distances cleanly</td></tr>
+<tr><td>Java Nether Roof Hub</td><td>Y=64 (Surface)</td><td>Y=128 (Nether Roof)</td><td>Safe when no lower Nether portal exists within ±16 XZ</td></tr>
+<tr><td>Bedrock Max Safe Highway</td><td>Any Overworld Y</td><td>Y=115 to Y=120</td><td>Bedrock caps Nether build height strictly at Y=128</td></tr>
+<tr><td>Sky Base / High Mountain</td><td>Y=190</td><td>Y=118 (or Roof 128 Java)</td><td>Keep Nether portal as high as legal to beat caves below</td></tr></tbody></table></div>
+    </article>
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+    <section class="card"><h2>FAQ</h2><details open><summary>Can I link a Nether Roof portal at Y=128 back to an Overworld base at Y=64?</summary><p>Yes in Java Edition! Just make sure there is no lower active Nether portal inside the ±16 XZ search box that is closer in 3D distance to Y=64.</p></details></section>
+    <section class="card"><h2>More Nether Portal &amp; Minecraft Tools</h2><div class="guide-grid">
+      <a class="guide-link" href="overworld-1000-blocks-in-nether.html"><strong>1,000 Blocks in Nether Chart</strong><span>8:1 distance &amp; Blue Ice travel time table.</span></a>
+      <a class="guide-link" href="nether-portal-negative-coordinates-fix.html"><strong>Negative Coords Floor Fix</strong><span>Why -12 ÷ 8 = -2 prevents portal drift.</span></a>
+      <a class="guide-link" href="nether-blue-ice-highway-blocks-calculator.html"><strong>Blue Ice Highway Block Count</strong><span>Skip-1 spacing cuts Blue Ice cost by 50%.</span></a>
+      <a class="guide-link" href="nether-portal-search-radius-128-vs-16.html"><strong>±16 vs ±128 Search Radius</strong><span>Exact minimum spacing rules explained.</span></a>
+      <a class="guide-link" href="https://acfun233333-boop.github.io/fps-sensitivity-converter/"><strong>🎯 FPS &amp; Minecraft Sensitivity Converter</strong><span>Exact cm/360° across Minecraft, Valorant, CS2 &amp; Roblox.</span></a>
+    </div></section>
+    <footer class="footer"><div class="footer-inner"><div>&copy; 2026 Minecraft 3D Nether Portal Calculator.</div><div><a href="index.html">Calculator</a> · <a href="zh/index.html">中文</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></div></div></footer>
+  </main>
+</body>
+</html>
